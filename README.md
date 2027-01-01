@@ -1,4 +1,24 @@
-# TECHJIKU
+<div align="center">
+
+# TECHJIKU Organisation
+
+### A TECHJIKU engineering project
+
+Engineering ideas into practical robotics, IoT, automation and embedded technology.
+
+[![TECHJIKU](https://img.shields.io/badge/TECHJIKU-Organisation-111111?style=for-the-badge&logo=github)](https://github.com/Techjiku) [![Website](https://img.shields.io/badge/Website-techjiku.co.in-0A7B83?style=for-the-badge&logo=googlechrome&logoColor=white)](https://techjiku.co.in)
+
+[Organisation](https://github.com/Techjiku) · [Website](https://techjiku.co.in) · [Instagram](https://instagram.com/techjiku) · [Contact](mailto:jikutech@gmail.com)
+
+</div>
+
+---
+
+> **Organisation:** TECHJIKU — *Engineering ideas into practical technology.*  
+> **Leadership:** [Jaishree45](https://github.com/Jaishree45) — Co-Founder & CTO (as listed on the leadership GitHub profile).  
+> **Project note:** This repository documents project-specific implementation, setup and limitations. Refer to the sections below before building or deploying.
+
+---
 
 **Engineering ideas into practical technology.**
 
