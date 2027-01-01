@@ -1,27 +1,45 @@
-# 💫 About Me:
-TECHJIKU is an emerging deep-tech startup focused on innovation in robotics, IoT, and automation.<br>We design and develop smart hardware solutions to solve real-world agricultural and industrial challenges.<br>Our work includes robotics, embedded systems, 3D printing, prototyping, and intelligent automation.<br>We transform innovative ideas into practical solutions through research, design, fabrication, and testing.<br>Our mission is to empower industries and agriculture through affordable, homegrown technology. 🚀
-Website :- https://techjiku.co.in
+# TECHJIKU
 
-## 🌐 Socials:
-[![Instagram](https://img.shields.io/badge/Instagram-%23E4405F.svg?logo=Instagram&logoColor=white)](https://instagram.com/Techjiku ) [![email](https://img.shields.io/badge/Email-D14836?logo=gmail&logoColor=white)](mailto:jikutech@gmail.com) 
+**Engineering ideas into practical technology.**
 
-# 💻 Tech Stack:
-![C](https://img.shields.io/badge/c-%2300599C.svg?style=for-the-badge&logo=c&logoColor=white) ![C#](https://img.shields.io/badge/c%23-%23239120.svg?style=for-the-badge&logo=csharp&logoColor=white) ![C++](https://img.shields.io/badge/c++-%2300599C.svg?style=for-the-badge&logo=c%2B%2B&logoColor=white) ![Java](https://img.shields.io/badge/java-%23ED8B00.svg?style=for-the-badge&logo=openjdk&logoColor=white) ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E) ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white) ![Kotlin](https://img.shields.io/badge/kotlin-%237F52FF.svg?style=for-the-badge&logo=kotlin&logoColor=white) ![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54) ![Windows Terminal](https://img.shields.io/badge/Windows%20Terminal-%234D4D4D.svg?style=for-the-badge&logo=windows-terminal&logoColor=white) ![Firebase](https://img.shields.io/badge/firebase-%23039BE5.svg?style=for-the-badge&logo=firebase) ![Flutter](https://img.shields.io/badge/Flutter-%2302569B.svg?style=for-the-badge&logo=Flutter&logoColor=white) ![NodeJS](https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white) ![Next JS](https://img.shields.io/badge/Next-black?style=for-the-badge&logo=next.js&logoColor=white) ![Firebase](https://img.shields.io/badge/firebase-a08021?style=for-the-badge&logo=firebase&logoColor=ffcd34) ![MySQL](https://img.shields.io/badge/mysql-4479A1.svg?style=for-the-badge&logo=mysql&logoColor=white) ![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white) ![Blender](https://img.shields.io/badge/blender-%23F5792A.svg?style=for-the-badge&logo=blender&logoColor=white) ![Canva](https://img.shields.io/badge/Canva-%2300C4CC.svg?style=for-the-badge&logo=Canva&logoColor=white) ![PyTorch](https://img.shields.io/badge/PyTorch-%23EE4C2C.svg?style=for-the-badge&logo=PyTorch&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/github%20actions-%232671E5.svg?style=for-the-badge&logo=githubactions&logoColor=white) ![Git](https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge&logo=git&logoColor=white) ![GitHub](https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white) ![nVIDIA](https://img.shields.io/badge/nVIDIA-%2376B900.svg?style=for-the-badge&logo=nVIDIA&logoColor=white)
-# 📊 GitHub Stats:
-![](https://github-readme-stats.shion.dev/api?username=Techjiku&theme=dark&hide_border=true&include_all_commits=true&count_private=false)<br/>
-![](https://streak-stats.demolab.com/?user=Techjiku&theme=dark&hide_border=true)<br/>
-![](https://github-readme-stats.shion.dev/api/top-langs/?username=Techjiku&theme=dark&hide_border=true&include_all_commits=true&count_private=false&layout=compact)
+TECHJIKU is a deep-tech initiative working across robotics, IoT, automation, embedded systems, and prototyping. The goal is to turn ideas into practical hardware and software solutions for real-world challenges.
 
-## 🏆 GitHub Trophies
-![](https://github-profile-trophy.vercel.app/?username=Techjiku&theme=radical&no-frame=false&no-bg=false&margin-w=4)
+🌐 **Website:** [techjiku.co.in](https://techjiku.co.in)  
+📧 **Contact:** [jikutech@gmail.com](mailto:jikutech@gmail.com)  
+📷 **Instagram:** [@Techjiku](https://instagram.com/Techjiku)
 
-### ✍️ Random Dev Quote
-![](https://quotes-github-readme.vercel.app/api?type=horizontal&theme=radical)
+## What we work on
 
-### 🔝 Top Contributed Repo
-![](https://github-contributor-stats.vercel.app/api?username=Techjiku&limit=5&theme=dark&combine_all_yearly_contributions=true)
+- **Robotics and automation** — concepts, mechanisms, and control systems.
+- **IoT and embedded systems** — connected devices, sensors, and microcontroller projects.
+- **Prototyping and fabrication** — rapid experiments, 3D printing, and hardware integration.
+- **Applied software** — web interfaces and tools that support practical systems.
+
+## Selected projects
+
+| Project | Description |
+| --- | --- |
+| [Smart Safety Glove](https://github.com/Techjiku/Smart_safety_Gloves) | Wearable button-based assistance prototype with LCD and buzzer feedback. |
+| [Smart Dustbin](https://github.com/Techjiku/Smart_Dustbin) | ESP8266 waste-bin automation and local monitoring dashboard. |
+| [Forest Fire Black Box](https://github.com/Techjiku/Forest-Fire-Blackbox) | Experimental ESP8266 environmental-monitoring prototype. |
+| [Projection Controller](https://github.com/Techjiku/Projection_Controller) | Windows utility for moving application windows to a second display. |
+| [CDLU Event Management](https://github.com/Techjiku/Event-Managment-CDLU) | Event registration, participant lookup, and judge/admin portal project. |
+| [Portfolio Website](https://github.com/Techjiku/techjiku_portfolio) | Static portfolio website for showcasing work and capabilities. |
+
+## Technologies
+
+The repositories explore a range of tools and platforms, including:
+
+- **Embedded:** ESP8266, Arduino, sensors, and actuator control.
+- **Web:** HTML, CSS, JavaScript, and responsive interfaces.
+- **Data and services:** Supabase and Firebase.
+- **Desktop automation:** AutoHotkey.
+- **Design and prototyping:** 3D modelling, visual design, and rapid fabrication.
+
+## Explore the work
+
+Browse the [Techjiku repositories](https://github.com/Techjiku?tab=repositories) to see source code, prototypes, and project documentation. Each project README contains its own setup instructions and implementation notes.
 
 ---
-[![](https://komarev.com/ghpvc/?username=Techjiku&icon=0&color=0)](https://visitcount.itsvg.in)
 
-<!-- Proudly created with GPRM ( https://gprm.itsvg.in ) -->
+*Building useful technology through experimentation, engineering, and iteration.*
