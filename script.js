@@ -5,6 +5,31 @@ gtag("js", new Date());
 gtag("config", "G-C1JP572RQT");
 
 const menuToggle = document.getElementById("menuToggle");
+// Accessible light/dark theme switch with a right-to-left moving light sweep.
+const themeToggle=document.getElementById("themeToggle");
+const themeMeta=document.querySelector('meta[name="theme-color"]');
+const savedTheme=(()=>{try{return localStorage.getItem("techjiku-theme");}catch{return null;}})();
+const initialTheme=savedTheme==="dark"?"dark":"light";
+document.documentElement.dataset.theme=initialTheme;
+function applyTheme(theme,animate=true){
+  const next=theme==="dark"?"dark":"light";
+  if(animate){
+    document.documentElement.classList.remove("theme-wiping");
+    // Restart the sweep cleanly for repeated toggles.
+    void document.documentElement.offsetWidth;
+    document.documentElement.classList.add("theme-wiping");
+    window.setTimeout(()=>document.documentElement.classList.remove("theme-wiping"),760);
+  }
+  document.documentElement.dataset.theme=next;
+  const dark=next==="dark";
+  themeToggle?.setAttribute("aria-pressed",String(dark));
+  themeToggle?.setAttribute("aria-label",dark?"Switch to light mode":"Switch to dark mode");
+  if(themeMeta)themeMeta.setAttribute("content",dark?"#111111":"#f2f2f0");
+  try{localStorage.setItem("techjiku-theme",next);}catch{}
+}
+applyTheme(initialTheme,false);
+themeToggle?.addEventListener("click",()=>applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
+
 const primaryNav = document.getElementById("primaryNav");
 const inquiryForm = document.getElementById("inquiryForm");
 const formStatus = document.getElementById("formStatus");
