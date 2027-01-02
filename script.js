@@ -21,6 +21,66 @@ primaryNav?.addEventListener("click",event=>{if(event.target.closest("a"))setMen
 document.addEventListener("keydown",event=>{if(event.key==="Escape")setMenuOpen(false);});
 currentYear && (currentYear.textContent=String(new Date().getFullYear()));
 
+// Spring-follow hero glass: pointer tracking works for mouse, pen and touch.
+const heroVisual=document.querySelector(".hero-visual");
+const heroGlass=heroVisual?.querySelector(".hero-glass");
+if(heroVisual && heroGlass){
+  const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let targetX=0,targetY=0,targetRotate=0;
+  let currentX=0,currentY=0,currentRotate=0;
+  let frameId=0;
+  let activePointer=null;
+
+  const animateGlass=()=>{
+    const stiffness=reducedMotion?1:0.14;
+    currentX+=(targetX-currentX)*stiffness;
+    currentY+=(targetY-currentY)*stiffness;
+    currentRotate+=(targetRotate-currentRotate)*stiffness;
+    heroGlass.style.setProperty("--glass-x",currentX.toFixed(2)+"px");
+    heroGlass.style.setProperty("--glass-y",currentY.toFixed(2)+"px");
+    heroGlass.style.setProperty("--glass-rotate",currentRotate.toFixed(2)+"deg");
+    const settled=Math.abs(targetX-currentX)<0.08 && Math.abs(targetY-currentY)<0.08 && Math.abs(targetRotate-currentRotate)<0.08;
+    if(settled){
+      currentX=targetX;currentY=targetY;currentRotate=targetRotate;
+      heroGlass.style.setProperty("--glass-x",currentX+"px");
+      heroGlass.style.setProperty("--glass-y",currentY+"px");
+      heroGlass.style.setProperty("--glass-rotate",currentRotate+"deg");
+      frameId=0;
+      return;
+    }
+    frameId=window.requestAnimationFrame(animateGlass);
+  };
+  const moveGlass=(event)=>{
+    if(event.pointerType==="touch" && activePointer!==event.pointerId) return;
+    const bounds=heroVisual.getBoundingClientRect();
+    const nx=Math.max(-1,Math.min(1,((event.clientX-bounds.left)/bounds.width-.5)*2));
+    const ny=Math.max(-1,Math.min(1,((event.clientY-bounds.top)/bounds.height-.5)*2));
+    targetX=nx*25;
+    targetY=ny*22;
+    targetRotate=nx*7-ny*3;
+    if(!frameId) frameId=window.requestAnimationFrame(animateGlass);
+  };
+  const resetGlass=()=>{
+    activePointer=null;
+    targetX=0;targetY=0;targetRotate=0;
+    if(!frameId) frameId=window.requestAnimationFrame(animateGlass);
+  };
+  heroVisual.addEventListener("pointerenter",event=>{if(event.pointerType!=="touch")moveGlass(event);});
+  heroVisual.addEventListener("pointermove",moveGlass);
+  heroVisual.addEventListener("pointerleave",event=>{if(event.pointerType!=="touch")resetGlass();});
+  heroVisual.addEventListener("pointerdown",event=>{
+    if(event.pointerType==="touch" || event.pointerType==="pen"){
+      activePointer=event.pointerId;
+      moveGlass(event);
+    }
+  });
+  heroVisual.addEventListener("pointerup",event=>{
+    if(activePointer===event.pointerId)resetGlass();
+  });
+  heroVisual.addEventListener("pointercancel",resetGlass);
+  heroVisual.addEventListener("lostpointercapture",resetGlass);
+}
+
 // Reserve image dimensions in HTML and reveal images only after decode/load.
 document.querySelectorAll(".media-loading img").forEach(img=>{
   const wrapper=img.closest(".media-loading");
