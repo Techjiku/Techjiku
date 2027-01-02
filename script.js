@@ -1,3 +1,11 @@
+// Google Analytics initialisation (kept external so CSP can block inline scripts).
+window.dataLayer = window.dataLayer || [];
+function gtag() {
+  window.dataLayer.push(arguments);
+}
+gtag("js", new Date());
+gtag("config", "G-C1JP572RQT");
+
 const menuToggle = document.getElementById("menuToggle");
 const primaryNav = document.getElementById("primaryNav");
 const openContactsButtons = document.querySelectorAll("#openContacts, #openContactsSecondary, #openContactsFooter");
@@ -55,13 +63,22 @@ async function submitForm(event) {
   setFormStatus("", "");
 
   try {
-    const response = await fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      headers: {
-        Accept: "application/json",
-      },
-      body: new FormData(inquiryForm),
-    });
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 20000);
+
+    let response;
+    try {
+      response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+        },
+        body: new FormData(inquiryForm),
+        signal: controller.signal,
+      });
+    } finally {
+      window.clearTimeout(timeoutId);
+    }
 
     const result = await response.json();
 
@@ -72,7 +89,11 @@ async function submitForm(event) {
     inquiryForm.reset();
     setFormStatus("Thanks — your message has been sent. We’ll be in touch soon.", "success");
   } catch (error) {
-    const message = error instanceof Error ? error.message : "Something went wrong while sending your message.";
+    const message = error?.name === "AbortError"
+      ? "The request timed out. Please check your connection and try again."
+      : error instanceof Error
+        ? error.message
+        : "Something went wrong while sending your message.";
     setFormStatus(`${message} You can also email us at jikutech@gmail.com.`, "error");
   } finally {
     submitButton.disabled = false;
