@@ -5,31 +5,42 @@ gtag("js", new Date());
 gtag("config", "G-C1JP572RQT");
 
 const menuToggle = document.getElementById("menuToggle");
-// Accessible light/dark theme switch with a right-to-left moving light sweep.
+// Lightweight monochrome theme switch. A single composited overlay supplies the sweep.
 const themeToggle=document.getElementById("themeToggle");
 const themeMeta=document.querySelector('meta[name="theme-color"]');
 const savedTheme=(()=>{try{return localStorage.getItem("techjiku-theme");}catch{return null;}})();
 const initialTheme=savedTheme==="dark"?"dark":"light";
 document.documentElement.dataset.theme=initialTheme;
+let themeSweep=null;
+let themeSweepAnimation=null;
+function getThemeSweep(){
+  if(!themeSweep){
+    themeSweep=document.createElement("div");
+    themeSweep.className="theme-transition-overlay";
+    themeSweep.setAttribute("aria-hidden","true");
+    document.body.appendChild(themeSweep);
+  }
+  return themeSweep;
+}
 function applyTheme(theme,animate=true){
   const next=theme==="dark"?"dark":"light";
-  if(animate){
-    document.documentElement.classList.remove("theme-wiping");
-    // Restart the sweep cleanly for repeated toggles.
-    void document.documentElement.offsetWidth;
-    document.documentElement.classList.add("theme-wiping");
-    window.setTimeout(()=>document.documentElement.classList.remove("theme-wiping"),760);
-  }
-  document.documentElement.dataset.theme=next;
   const dark=next==="dark";
+  document.documentElement.dataset.theme=next;
   themeToggle?.setAttribute("aria-pressed",String(dark));
   themeToggle?.setAttribute("aria-label",dark?"Switch to light mode":"Switch to dark mode");
   if(themeMeta)themeMeta.setAttribute("content",dark?"#111111":"#f2f2f0");
   try{localStorage.setItem("techjiku-theme",next);}catch{}
+  if(!animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("animate" in Element.prototype)) return;
+  const sweep=getThemeSweep();
+  themeSweepAnimation?.cancel();
+  themeSweepAnimation=sweep.animate(
+    [{transform:"translate3d(110%,0,0)"},{transform:"translate3d(-110%,0,0)"}],
+    {duration:520,easing:"cubic-bezier(.22,.7,.18,1)",fill:"none"}
+  );
+  themeSweepAnimation.onfinish=()=>{themeSweepAnimation=null;};
 }
 applyTheme(initialTheme,false);
 themeToggle?.addEventListener("click",()=>applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
-
 const primaryNav = document.getElementById("primaryNav");
 const inquiryForm = document.getElementById("inquiryForm");
 const formStatus = document.getElementById("formStatus");
