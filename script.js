@@ -28,20 +28,30 @@ if(heroVisual && heroGlass){
   const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let targetX=0,targetY=0,targetRotate=0;
   let currentX=0,currentY=0,currentRotate=0;
+  let velocityX=0,velocityY=0,velocityRotate=0;
   let frameId=0;
   let activePointer=null;
 
   const animateGlass=()=>{
-    const stiffness=reducedMotion?1:0.14;
-    currentX+=(targetX-currentX)*stiffness;
-    currentY+=(targetY-currentY)*stiffness;
-    currentRotate+=(targetRotate-currentRotate)*stiffness;
+    if(reducedMotion){
+      currentX=targetX;currentY=targetY;currentRotate=targetRotate;
+      velocityX=0;velocityY=0;velocityRotate=0;
+    }else{
+      // Damped spring physics: inertia creates a small, natural overshoot on return.
+      const spring=0.16,damping=0.76;
+      velocityX=(velocityX+(targetX-currentX)*spring)*damping;
+      velocityY=(velocityY+(targetY-currentY)*spring)*damping;
+      velocityRotate=(velocityRotate+(targetRotate-currentRotate)*spring)*damping;
+      currentX+=velocityX;currentY+=velocityY;currentRotate+=velocityRotate;
+    }
     heroGlass.style.setProperty("--glass-x",currentX.toFixed(2)+"px");
     heroGlass.style.setProperty("--glass-y",currentY.toFixed(2)+"px");
     heroGlass.style.setProperty("--glass-rotate",currentRotate.toFixed(2)+"deg");
-    const settled=Math.abs(targetX-currentX)<0.08 && Math.abs(targetY-currentY)<0.08 && Math.abs(targetRotate-currentRotate)<0.08;
+    const settled=Math.abs(targetX-currentX)<0.08 && Math.abs(targetY-currentY)<0.08 && Math.abs(targetRotate-currentRotate)<0.08 &&
+      Math.abs(velocityX)<0.08 && Math.abs(velocityY)<0.08 && Math.abs(velocityRotate)<0.08;
     if(settled){
       currentX=targetX;currentY=targetY;currentRotate=targetRotate;
+      velocityX=0;velocityY=0;velocityRotate=0;
       heroGlass.style.setProperty("--glass-x",currentX+"px");
       heroGlass.style.setProperty("--glass-y",currentY+"px");
       heroGlass.style.setProperty("--glass-rotate",currentRotate+"deg");
